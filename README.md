@@ -2,9 +2,9 @@
 
 # Shawn Frost
 
-**Backend engineering, systems curiosity, and the occasional late-night debugging session.**
+**Backend engineering, distributed systems, security-minded infrastructure, and the occasional late-night debugging session.**
 
-Go · PostgreSQL · Redis · Rust · Distributed systems
+Go · Rust · Python · PostgreSQL · Redis · AWS · Terraform · Distributed systems
 
 <br />
 
@@ -24,17 +24,20 @@ consciousness create in us a painful landscape.”
 
 ## About
 
-I'm a backend-focused developer working primarily with **Go**, with a growing interest in
-systems programming, distributed services, and low-level runtime behavior. I like building
-software that stays reliable under failure, concurrency, load, and continuous change—not
-just software that works in a happy-path demo.
+I'm a backend and systems-focused developer who works primarily with **Go**, with experience
+building distributed services in Rust and Python. I care about the behavior of a system under
+concurrency, failure, retry, load, and continuous deployment—not only whether it passes the
+happy-path demo.
 
-I'm still learning constantly, but I'm comfortable going beyond beginner CRUD applications:
-I care about the trade-offs behind production-oriented design, useful tests, clear
-observability, and systems that remain understandable as they grow.
+My projects span developer-data ETL, real-time multi-source ingestion, scam-risk interception,
+cloud infrastructure, and operational tooling. I enjoy turning complex architectures into
+clear mental models, choosing simple designs that remain understandable, and using tests,
+instrumentation, containerized dependencies, and CI to verify meaningful behavior.
 
-I enjoy turning complex system behavior into clear mental models, and I like sharing what I
-learn through projects that are practical, measurable, and built to evolve.
+I am still learning constantly, but I have grown comfortable crossing the boundary between
+application code and infrastructure: database schemas, async jobs, message delivery,
+gRPC boundaries, AWS services, Terraform modules, container workflows, and production-style
+failure handling.
 
 ## Comfort zone 1 (I Want To Love You Till Your Dying Day / KimiShinu)
 
@@ -51,25 +54,39 @@ learn through projects that are practical, measurable, and built to evolve.
 
 ## What I Know
 
-- **Go backend development:** HTTP APIs, `chi`, middleware, authentication, OAuth2,
-  background workers, request lifecycles, concurrency, and error handling
+- **Go backend engineering:** HTTP APIs, `chi`, middleware, authentication, OAuth2,
+  background workers, request lifecycles, concurrency, cancellation, error handling,
+  graceful shutdown, and service entrypoints
+- **Distributed services:** gRPC and Protocol Buffers, Go/Rust/Python service boundaries,
+  asynchronous workflows, River jobs, Kafka delivery, retry policies, idempotency,
+  deduplication, and caller-owned resource cleanup
 - **Data systems:** PostgreSQL, `pgx/pgxpool`, Squirrel, `sqlc`, Atlas migrations,
-  relational modeling, constraints, indexes, transactions, and Redis
-- **Service architecture:** gRPC, Protocol Buffers, Go/Rust service boundaries,
-  asynchronous jobs with River, retries, idempotency, and graceful shutdown
-- **Testing and reliability:** unit and integration tests, Testcontainers, race detection,
-  HTTP handler and middleware testing, failure-oriented cases, and CI-based validation
-- **State and async tooling:** Redis-backed sessions with `go-redis`, scheduled/async job
-  execution with River, and resilient retry/error workflows
+  relational modeling, constraints, indexes, transactions, Redis caching and sessions,
+  and stateful ETL normalization
+- **Ingestion and ETL:** multi-source polling, GitHub OAuth and webhooks, normalization,
+  event processing, profile/telemetry collection, PDF text extraction, and structured
+  context generation for AI pipelines
+- **Python application work:** API and analysis services, async retry decorators,
+  case/query transformation, service integration, and backend support code
+- **Rust systems work:** gRPC sidecars, `tonic` and `prost`, PDF processing, typed service
+  contracts, and splitting heavier workloads from Go application services
 - **Security-minded backend work:** sessions, token handling, OAuth2 flows, webhook
-  verification, input validation, and defensive error handling
-- **Infrastructure:** Docker Compose, GitHub Actions, Terraform/OpenTofu, Jenkins and
-  GitLab CI/CD workflows, and Trivy image/filesystem scanning
-- **Observability:** structured logging with zerolog, Grafana Alloy, Loki, Grafana,
-  contextual errors, cardinality awareness, and continued exploration of Prometheus
-  and OpenTelemetry
-- **Engineering habits:** schema evolution, clean service boundaries, readable APIs,
-  reproducible environments, and debugging systems under concurrency, failure, and load
+  verification, input validation, account lifecycle work, interception layers, and
+  suspicious/error response modeling
+- **Cloud and infrastructure:** AWS VPCs and networking, ECS, RDS, ElastiCache, MSK,
+  Terraform/OpenTofu modules, HCL, provider configuration, state and environment layout,
+  Docker and Docker Compose
+- **Testing and reliability:** unit and integration tests, Testcontainers for PostgreSQL,
+  Redis and Kafka, race detection, handler and middleware testing, failure-oriented cases,
+  CI-based validation, and containerized local environments
+- **Observability:** structured logging, zerolog, OpenTelemetry Collector, Grafana Alloy,
+  Loki, Tempo, Grafana dashboards, contextual errors, and distributed tracing
+- **Delivery and operations:** GitHub Actions, per-service builds, ECS deployment artifacts,
+  Jenkins and GitLab CI/CD workflows, filesystem/image scanning with Trivy, Makefiles,
+  reproducible setup, and staged infrastructure
+- **Engineering habits:** schema evolution, explicit contracts, clean service boundaries,
+  readable APIs, measurable tests, low-surprise failures, and debugging systems under
+  concurrency, load, and partial availability
 
 I don't measure engineering by the number of tools I can list. I care about understanding
 why a system behaves the way it does, choosing the simplest design that holds up under
@@ -78,13 +95,27 @@ coverage percentage.
 
 ## Current Project
 
-**Prolepsis** is a developer-data ETL and
-context engine. It collects and normalizes activity from services such as GitHub, stores
-structured data in PostgreSQL, and exposes it as context for future AI interactions.
+**Thinking:** my next project will revisit the idea of simplifying AWS for smaller, faster
+workflows—especially the repetitive work of discovering and adding the IAM policies required
+by a deployment. The `yashiro-miko` issue is also a temporary finish line: it pauses the
+largest AWS setup concerns to protect focus while I strengthen weaker interview topics.
 
-The project brings together a Go API, GitHub OAuth and webhook ingestion, Redis sessions,
-River jobs, Atlas and sqlc, a Rust PDF-processing gRPC sidecar, Docker Compose, integration
-tests, and separate Go/Rust CI pipelines.
+**Active:** **[Prolepsis](https://github.com/shawnfrost25/prolepsis)** is a developer-data ETL
+and context engine that aggregates GitHub activity and other developer telemetry into
+PostgreSQL for AI context. It combines a Go API, GitHub OAuth and webhooks, Redis sessions,
+River jobs, Atlas and sqlc, and a Rust PDF-processing gRPC sidecar.
+
+**Under development:** **[kimishinu-onigiri-bridge](https://github.com/shawnfrost25/kimishinu-onigiri-bridge)**
+is a fan-made, non-commercial, high-concurrency news and update bridge for KimiShinu. It
+collects, deduplicates, normalizes, and delivers updates from sources such as X, MangaDex,
+YouTube, and relevant storefronts.
+
+**Done:** **[yashiro-miko](https://github.com/cruddy-inc/yashiro-miko)** is complete for the
+current development scope. It is a real-time payment-intent risk project with Go interception
+and risk-floor services, Python analysis, AWS Terraform infrastructure, Kafka, PostgreSQL,
+Redis, OpenTelemetry, Grafana, ECS deployment, CI/CD, and containerized testing. The work
+finished with its interception layer and CI/CD upgrade; future upgrades are deliberately
+separate from the next learning and interview-focus phase.
 
 ## Comfort zone 2 (Cosmic Princess Kaguya / CPK)
 
@@ -105,8 +136,11 @@ tests, and separate Go/Rust CI pipelines.
 
 ## What I'm Learning Next
 
-Better test design, deeper Go runtime and concurrency knowledge, more intentional telemetry,
-and practical distributed-systems design shaped by real failures rather than diagrams alone.
+Sharper interview fundamentals, deeper Go runtime and concurrency knowledge, more reliable
+test design, and practical distributed-systems decisions shaped by real failures. My next
+project idea is to reduce the friction around AWS configuration—starting with a more
+comfortable workflow for IAM policies—without pretending that infrastructure security can
+be simplified by hiding the underlying requirements.
 
 ---
 
